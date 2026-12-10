@@ -1,20 +1,24 @@
 # Import Game class and premade games
 from Game import Game, premade_games
 
+# Import features functions
+import Features
+
+
 # Store all games
 games = premade_games.copy()
 
 # View all games
-def view_games():
-    print("\n===== GAME LIBRARY =====")
+def view_games(game_list):
+    print("\n======= GAMES RETURNED =======")
 
-    if len(games) == 0:
+    if len(game_list) == 0:
         print("Your library is empty.")
     else:
         index = 0
 
-        while index < len(games):
-            game = games[index]
+        while index < len(game_list):
+            game = game_list[index]
 
             print("\n------------------------------")
             print("Game #", index + 1)
@@ -26,9 +30,9 @@ def view_games():
             print("Status:", game.status)
             print("Description:", game.description)
 
-            index += 1
+            index = index + 1
 
-        print("\n===== END OF LIBRARY =====")
+    print("\n===== END OF RETURNED GAMES =====")
 
 # View individual game details
 def view_details():
@@ -176,12 +180,15 @@ while True:
     print("3. Add a game")
     print("4. Edit a game")
     print("5. Delete a game")
-    print("6. Exit")
+    print("6. Sort by Genre")
+    print("7. Sort by Rating")
+    print("8. Filter by Status")
+    print("9. Exit")
 
     choice = input("\nChoose an option: ")
 
     if choice == "1":
-        view_games()
+        view_games(games)
 
     elif choice == "2":
         view_details()
@@ -195,9 +202,20 @@ while True:
     elif choice == "5":
         delete_game()
 
-    elif choice == "6":
+    elif choice == "9":
         print("\nExiting Game Library.")
         break
 
+    elif choice == "6":
+        sorted_list = Features.sort_by_genre(games)
+        view_games(sorted_list)
+
+    elif choice == "7":
+        sorted_list = Features.sort_by_rating(games)
+        view_games(sorted_list)
+
+    elif choice == "8":
+        filtered_list = Features.filter_by_status(games)
+        view_games(filtered_list)
     else:
         print("\nInvalid choice. Please try again.")
