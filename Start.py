@@ -36,7 +36,7 @@ def view_games(game_list):
 
 # View individual game details
 def view_details():
-    view_games()
+    view_games(games)
 
     if len(games) == 0:
         return
@@ -88,7 +88,7 @@ def add_game():
 
 # Edit an existing game
 def edit_game():
-    view_games()
+    view_games(games)
 
     if len(games) == 0:
         return
@@ -144,7 +144,7 @@ def edit_game():
 
 # Delete a game
 def delete_game():
-    view_games()
+    view_games(games)
 
     if len(games) == 0:
         return
